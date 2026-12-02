@@ -24,11 +24,6 @@ window.CARDS = [
     description: "How free can the press be if my article is paywalled?"
   },
   {
-    title: "The Cost of Scrolling",
-    link: "https://azariak.github.io/CostOfScrolling/",
-    description: "In Australia, they scroll in the opposite direction"
-  },
-  {
     title: "Countries Visited",
     link: "countries/",
     description: "Most recent was the Nomad Games in Kyrgyzstan"
@@ -41,7 +36,7 @@ window.CARDS = [
   {
     title: "LinkedIn",
     link: "https://www.linkedin.com/in/isaac-mansell-829ba2223/",
-    description: "You can turn off view tracking under Settings & Privacy > Visibility"
+    description: "You can disable view tracking under Settings & Privacy > Visibility"
   },
   {
     title: "Contact Me",
