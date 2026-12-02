@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects — Isaac Mansell</title>
+<style>
+  :root { --paper: #ffffff; --ink: #000000; --serif: "Times New Roman", Times, "Liberation Serif", serif; color-scheme: light; }
+  body {
+    background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 18px; margin: 0;
+    padding: clamp(48px, 11vh, 120px) max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px));
+    box-sizing: border-box; display: flex; flex-direction: column; align-items: center;
+  }
+  h1 { font-weight: normal; font-size: clamp(30px, 4vw, 40px); margin: 0 0 4px; letter-spacing: 0.01em; }
+  a { color: var(--ink); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .handle { font-size: 16px; margin: 0 0 18px; }
+  .switch { display: flex; gap: 14px; align-items: baseline; font-size: 19px; }
+  .switch a, .switch .here { padding: 2px; text-underline-offset: 4px; }
+  .switch .here { text-decoration: underline; }
+  ul { list-style: disc; margin: clamp(40px, 7vh, 72px) 0 0; padding-left: 22px; width: min(560px, 100%); box-sizing: border-box; display: grid; gap: 18px; font-size: 21px; }
+  li::marker { font-size: 0.8em; }
+  li a { margin-left: 8px; }
+  li .desc { display: block; font-size: 16px; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<h1><a href="./">Isaac Mansell</a></h1>
+<a class="handle" href="https://x.com/isaacrml2" target="_blank" rel="noopener">@isaacrml2</a>
+
+<nav class="switch" aria-label="Pages">
+  <a href="./">List</a>
+  <span aria-hidden="true">&middot;</span>
+  <a href="./#sisyphus">Sisyphus</a>
+  <span aria-hidden="true">&middot;</span>
+  <span class="here">Projects</span>
+</nav>
+
+<ul id="projects"></ul>
+
+<script>
+  // Add a project: copy a line, change the title, link and description.
+  // Projects with no link yet are left off the page.
+  const PROJECTS = [
+    { title: "The Whole Megillah", link: "https://megillah.imansell.com", description: "A daily dashboard of all things Jewish." },
+    { title: "The AIconomist", link: "", description: "An Economist-style weekly in Nigerian Pidgin." },
+    { title: "Pragmatism Compass", link: "", description: "A new political quiz." },
+    { title: "Trump Objects Graveyard", link: "", description: "" },
+    { title: "The Cost of Scrolling", link: "https://azariak.github.io/CostOfScrolling/", description: "In Australia, they scroll in the opposite direction" },
+    { title: "Countries I've Been To", link: "", description: "" },
+    { title: "Cow Tipping", link: "", description: "" },
+  ];
+
+  const ul = document.getElementById("projects");
+  PROJECTS.filter((p) => p.title && p.link).forEach((p) => {
+    const li = document.createElement("li");
+    li.textContent = p.title;
+    const a = document.createElement("a");
+    a.href = p.link; a.textContent = "[link]"; a.target = "_blank"; a.rel = "noopener";
+    li.appendChild(a);
+    if (p.description) {
+      const d = document.createElement("span");
+      d.className = "desc"; d.textContent = p.description;
+      li.appendChild(d);
+    }
+    ul.appendChild(li);
+  });
+</script>
+</body>
+</html>
